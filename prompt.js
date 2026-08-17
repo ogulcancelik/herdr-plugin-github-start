@@ -275,7 +275,7 @@ function waitForAgentDetected(paneId, config) {
 function waitForAgentIdle(paneId, config, action) {
   const timeoutMs = timingValue(config, "agentIdleTimeoutMs", 30000);
   try {
-    runHerdr(["agent", "wait", paneId, "--status", "idle", "--timeout", String(timeoutMs)]);
+    runHerdr(["agent", "wait", paneId, "--until", "idle", "--timeout", String(timeoutMs)]);
   } catch (error) {
     throw new Error(`${action} did not reach idle state within ${timeoutMs}ms: ${error.message}`);
   }
